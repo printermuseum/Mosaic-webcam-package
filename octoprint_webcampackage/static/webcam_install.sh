@@ -42,7 +42,7 @@ apt-get install ffmpeg -y
 
 # update octoprint config
 echo 'Updating OctoPrint config...'
-python /home/pi/OctoPrint/venv/lib/python2.7/site-packages/webcampackage/static/webcam.py
+python /home/pi/OctoPrint/venv/lib/python2.7/site-packages/octoprint_webcampackage/static/webcam.py
 
 # set success flag
 touch /home/pi/.mosaicdata/webcam_flag
