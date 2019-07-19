@@ -42,6 +42,8 @@ function WebcamViewModel(parameters) {
         self.installStarted(true);
       } else if (message.command === "installationFinished") {
         self.installFinished(true);
+      } else if (message.command === 'installed') {
+        self.installed(message.status)
       }
     };
   }

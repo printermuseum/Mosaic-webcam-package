@@ -1,5 +1,5 @@
+import os
 from subprocess import call
-import time
 
 
 class Webcam():
@@ -8,7 +8,10 @@ class Webcam():
         self._plugin_manager = plugin._plugin_manager
         self._identifier = plugin._identifier
         self.installed = False
-        self.status = ''
+
+    def checkWebcamFlag(self):
+        webcam_flag_path = "/home/pi/.mosaicdata/webcam_flag"
+        return os.path.isfile(webcam_flag_path)
 
     def updateUI(self, data):
         self._logger.info("Updating UI: %s" % data["command"])
@@ -17,6 +20,7 @@ class Webcam():
     def installPackage(self):
         self._logger.info('Installing Webcam Package')
         self.updateUI({"command": "installationStart"})
-        # call(["sudo sh /home/pi/OctoPrint/venv/lib/python2.7/site-packages/octoprint_webcampackage/misc/webcam_install.sh"], shell=True)
-        time.sleep(5)
+        call(["sudo sh /home/pi/OctoPrint/venv/lib/python2.7/site-packages/octoprint_webcampackage/misc/webcam_install.sh"], shell=True)
         self.updateUI({"command": "installationFinished"})
+        self.installed = self.checkWebcamFlag()
+        self.updateUI({"command": "installed", "status": self.installed})

@@ -2,7 +2,6 @@
 from __future__ import absolute_import
 from distutils.version import LooseVersion
 
-import requests
 import octoprint.plugin
 from . import Webcam
 
@@ -11,6 +10,7 @@ class WebcamPlugin(octoprint.plugin.TemplatePlugin,
                    octoprint.plugin.AssetPlugin,
                    octoprint.plugin.StartupPlugin,
                    octoprint.plugin.SimpleApiPlugin,
+                   octoprint.plugin.EventHandlerPlugin,
                    octoprint.plugin.SettingsPlugin
                    ):
 
@@ -18,6 +18,8 @@ class WebcamPlugin(octoprint.plugin.TemplatePlugin,
     def on_after_startup(self):
         self._logger.info("%s Plugin STARTED" % self._plugin_info)
         self.webcam = Webcam.Webcam(self)
+        self.webcam.installed = self.webcam.checkWebcamFlag()
+        self.webcam.updateUI({"command": "installed", "status": self.webcam.installed})
 
     # TEMPLATEPLUGIN
     def get_template_configs(self):
@@ -46,6 +48,14 @@ class WebcamPlugin(octoprint.plugin.TemplatePlugin,
         if command == "installPackage":
             self.webcam.installPackage()
 
+    def on_event(self, event, payload):
+        try:
+            if "ClientOpened" in event:
+                self.webcam.installed = self.webcam.checkWebcamFlag()
+                self.webcam.updateUI({"command": "installed", "status": self.webcam.installed})
+        except Exception as e:
+            self._logger.info(e)
+
 
 # If you want your plugin to be registered within OctoPrint under a different name than what you defined in setup.py
 # ("OctoPrint-PluginSkeleton"), you may define that here. Same goes for the other metadata derived from setup.py that
@@ -55,4 +65,3 @@ class WebcamPlugin(octoprint.plugin.TemplatePlugin,
 def __plugin_load__():
     global __plugin_implementation__
     __plugin_implementation__ = WebcamPlugin()
-
