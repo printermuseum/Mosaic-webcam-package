@@ -29,9 +29,9 @@ class WebcamPlugin(octoprint.plugin.TemplatePlugin,
     # ASSETPLUGIN
     def get_assets(self):
         return dict(
-            css=["css/canvas.css"],
-            js=["js/canvas.js"],
-            less=["less/canvas.less"]
+            css=["css/webcampackage.css"],
+            js=["js/webcampackage.js"],
+            less=["less/webcampackage.less"]
         )
 
     def get_settings_defaults(self):
@@ -39,7 +39,7 @@ class WebcamPlugin(octoprint.plugin.TemplatePlugin,
 
     # SIMPLEAPIPLUGIN POST, runs first before on_api_commands, responds to commands from palette,js, any strings inside array = mandatory
     def get_api_commands(self):
-        return dict(installPackage=["data"])
+        return dict(installPackage=[])
 
     # SIMPLEAPIPLUGIN POST, to handle commands listed in get_api_commands
     def on_api_command(self, command, data):
@@ -56,7 +56,3 @@ def __plugin_load__():
     global __plugin_implementation__
     __plugin_implementation__ = WebcamPlugin()
 
-    global __plugin_hooks__
-    __plugin_hooks__ = {
-        "octoprint.plugin.softwareupdate.check_config": __plugin_implementation__.get_update_information
-    }

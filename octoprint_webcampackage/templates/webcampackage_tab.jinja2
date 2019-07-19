@@ -1,7 +1,7 @@
 <div class="row webcam-package">
-	<div class="distance">
+	<div class="distance" style="margin-left: 50px">
 			<div class="row">
-				<h4>Canvas Hub S Package</h4>
+				<h4>Webcam Package</h4>
 				<div class="connection-status-line">
 					<p>
 						<span>Installation Status: </span>
@@ -10,10 +10,9 @@
 				</div>
 			</div>
 			<div class="row form-row">
-				<form class="install-package" data-bind="submit: installPackage">
-					<button class="btn btn-primary install-package-button">Install Package</button>
+				<form class="install-package">
+					<button class="btn btn-primary install-package-button" data-bind="click: installPackage, attr : {'disabled' : connected()}">Install Package</button>
 				</form>
 			</div>
-			<hr>
 	</div>
 </div>
