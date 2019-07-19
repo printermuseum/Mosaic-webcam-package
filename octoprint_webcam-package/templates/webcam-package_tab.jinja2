@@ -1,0 +1,19 @@
+<div class="row webcam-package">
+	<div class="distance">
+			<div class="row">
+				<h4>Canvas Hub S Package</h4>
+				<div class="connection-status-line">
+					<p>
+						<span>Installation Status: </span>
+						<span id="connection-state-msg-webcam" class="text-muted" data-bind="text: connectionStatus, style: { color: connectionStatus() === 'Connected' ? '#17a078' : '#fe4141' }"></span>
+					</p>
+				</div>
+			</div>
+			<div class="row form-row">
+				<form class="install-package" data-bind="submit: installPackage">
+					<button class="btn btn-primary install-package-button">Install Package</button>
+				</form>
+			</div>
+			<hr>
+	</div>
+</div>
