@@ -5,14 +5,18 @@
 				<div class="connection-status-line">
 					<p>
 						<span>Installation Status: </span>
-						<span id="connection-state-msg-webcam" class="text-muted" data-bind="text: connectionStatus, style: { color: connectionStatus() === 'Connected' ? '#17a078' : '#fe4141' }"></span>
+						<span id="connection-state-msg-webcam" class="text-muted" data-bind="text: installedText, style: { color: installedText() === 'Installed' ? '#17a078' : '#fe4141' }"></span>
 					</p>
 				</div>
 			</div>
-			<div class="row form-row">
-				<form class="install-package">
-					<button class="btn btn-primary install-package-button" data-bind="click: installPackage, attr : {'disabled' : connected()}">Install Package</button>
-				</form>
+			<div class="row">
+				<button class="btn btn-primary install-package-button" data-bind="click: installPackage, attr : {'disabled' : installed() || installStarted()}">Install Package</button>
+			</div>
+			<div class="row">
+				<div class="loader-container" data-bind="visible: installStarted()">
+					<span data-bind="text: detailsText"></span>
+					<span class="small-loader-webcam" data-bind="visible: installStarted() && !installFinished()"></span>
+				</div>
 			</div>
 	</div>
 </div>

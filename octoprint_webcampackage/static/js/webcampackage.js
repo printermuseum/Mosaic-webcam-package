@@ -1,10 +1,20 @@
 function WebcamViewModel(parameters) {
   var self = this;
 
-  self.connected = ko.observable();
-  self.connectionStatus = ko.computed(function () {
-    return self.connected() ? 'Installed' : 'Not Installed'
+  self.installed = ko.observable();
+  self.installedText = ko.computed(function () {
+    return self.installed() ? 'Installed' : 'Not Installed'
   });
+  self.installStarted = ko.observable();
+  self.installFinished = ko.observable();
+  self.detailsText = ko.computed(function () {
+    if (self.installStarted() && !self.installFinished()) {
+      return 'This may take a while. You will be advised when the installation is completed.';
+    } else if (self.installStarted() && self.installFinished()) {
+      return 'Installation completed. Please insert your webcam and reboot your CANVAS Hub.';
+    }
+    return '';
+  })
 
   self.installPackage = () => {
     const payload = { command: "installPackage" };
@@ -22,8 +32,19 @@ function WebcamViewModel(parameters) {
   };
 
   self.onBeforeBinding = () => {
-    self.connected(false);
+    self.installStarted(false);
+    self.installFinished(false);
   };
+
+  self.onDataUpdaterPluginMessage = (pluginIdent, message) => {
+    if (pluginIdent === "webcampackage") {
+      if (message.command === "installationStart") {
+        self.installStarted(true);
+      } else if (message.command === "installationFinished") {
+        self.installFinished(true);
+      }
+    };
+  }
 
 }
 

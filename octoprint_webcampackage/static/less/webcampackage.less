@@ -1,7 +1,39 @@
+.webcam-package {
+  margin-bottom: 10px;
+}
+
 .install-package {
   margin: 10px 0;
 }
 
 #connection-state-msg-webcam {
   margin-left: 3px;
+}
+
+.loader-container {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.small-loader-webcam {
+  display: inline-flex;
+  overflow: hidden;
+  margin: 0;
+  margin-left: 7px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid fade(#000000, 40%);
+  border-top-color: #000000;
+  border-radius: 50%;
+  animation: rotate360 1.5s linear infinite;
+}
+
+@keyframes rotate360 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
