@@ -29,7 +29,7 @@ make install
 # make MJPEG-Streamer
 echo 'Installing MJPEG-Streamer auto-start on boot...'
 
-cp /home/pi/OctoPrint/venv/lib/python2.7/site-packages/octoprint_webcampackage/misc/mjpg-streamer.sh /home/pi/mjpg-streamer.sh
+cp /home/pi/OctoPrint/venv/lib/python2.7/site-packages/octoprint_webcampackage/static/mjpg-streamer.sh /home/pi/mjpg-streamer.sh
 chmod +x /home/pi/mjpg-streamer.sh
 echo '@reboot /home/pi/mjpg-streamer.sh start' >> /home/pi/new_crontab
 crontab -u pi /home/pi/new_crontab
@@ -42,7 +42,7 @@ apt-get install ffmpeg -y
 
 # update octoprint config
 echo 'Updating OctoPrint config...'
-python /home/pi/OctoPrint/venv/lib/python2.7/site-packages/webcampackage/misc/webcam.py
+python /home/pi/OctoPrint/venv/lib/python2.7/site-packages/webcampackage/static/webcam.py
 
 # set success flag
 touch /home/pi/.mosaicdata/webcam_flag
