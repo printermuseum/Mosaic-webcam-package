@@ -16,9 +16,9 @@ octoprint_config_yaml = yaml.load(octoprint_config_data)
 octoprint_config_data.close()
 
 ffpmeg_value = '/usr/bin/ffmpeg'
-snapshot_value = 'http://' + url + ':8081/?action=snapshot'
+snapshot_value = 'http://' + url + '.local:8081/?action=snapshot'
 snapshot_value = snapshot_value.replace('\n', '').replace(' ', '')
-stream_value = 'http://' + url + ':8081/?action=stream'
+stream_value = 'http://' + url + '.local:8081/?action=stream'
 stream_value = stream_value.replace('\n', '').replace(' ', '')
 
 if 'webcam' not in octoprint_config_yaml:
