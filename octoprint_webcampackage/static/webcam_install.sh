@@ -32,6 +32,7 @@ echo 'Installing MJPEG-Streamer auto-start on boot...'
 mkdir /home/pi/webcam
 cp /home/pi/OctoPrint/venv/lib/python2.7/site-packages/octoprint_webcampackage/static/mjpg-streamer.sh /home/pi/webcam/mjpg-streamer.sh
 chmod +x /home/pi/webcam/mjpg-streamer.sh
+chown -R pi:pi /home/pi/webcam
 echo '@reboot /home/pi/webcam/mjpg-streamer.sh start' >> /home/pi/new_crontab
 crontab -u pi /home/pi/new_crontab
 rm /home/pi/new_crontab
