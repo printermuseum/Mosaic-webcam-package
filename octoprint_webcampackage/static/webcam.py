@@ -5,9 +5,9 @@ yaml.default_flow_style = False
 
 # get ip address
 try:
-    ip = check_output(['hostname', '-I'])
+    url = check_output(['hostname'])
 except CalledProcessError as e:
-    ip = '127.0.0.1'
+    url = '127.0.0.1'
 
 # modify octoprint config file
 octoprint_config_file_path = '/home/pi/.octoprint/config.yaml'
@@ -16,9 +16,9 @@ octoprint_config_yaml = yaml.load(octoprint_config_data)
 octoprint_config_data.close()
 
 ffpmeg_value = '/usr/bin/ffmpeg'
-snapshot_value = 'http://' + ip + ':8081/?action=snapshot'
+snapshot_value = 'http://' + url + '.local:8081/?action=snapshot'
 snapshot_value = snapshot_value.replace('\n', '').replace(' ', '')
-stream_value = 'http://' + ip + ':8081/?action=stream'
+stream_value = 'http://' + url + '.local:8081/?action=stream'
 stream_value = stream_value.replace('\n', '').replace(' ', '')
 
 if 'webcam' not in octoprint_config_yaml:
