@@ -10,7 +10,7 @@
 				</div>
 			</div>
 			<div class="row">
-				<button class="btn btn-primary install-package-button" data-bind="click: installPackage, attr : {'disabled' : installed() || installStarted()}">Install Package</button>
+				<button class="btn btn-primary install-package-button" data-bind="click: installPackage, attr : {'disabled' : installed() || installStarted() || !isHubS()}">Install Package</button>
 			</div>
 			<div class="row">
 				<div class="loader-container" data-bind="visible: installStarted()">

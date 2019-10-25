@@ -20,6 +20,7 @@ class WebcamPlugin(octoprint.plugin.TemplatePlugin,
         self.webcam = Webcam.Webcam(self)
         self.webcam.installed = self.webcam.checkWebcamFlag()
         self.webcam.updateUI({"command": "installed", "status": self.webcam.installed})
+        self.webcam.updateUI({"command": "isHubS", "status": self.webcam.isHubS})
 
     # TEMPLATEPLUGIN
     def get_template_configs(self):
@@ -53,6 +54,7 @@ class WebcamPlugin(octoprint.plugin.TemplatePlugin,
             if "ClientOpened" in event:
                 self.webcam.installed = self.webcam.checkWebcamFlag()
                 self.webcam.updateUI({"command": "installed", "status": self.webcam.installed})
+                self.webcam.updateUI({"command": "isHubS", "status": self.webcam.isHubS})
         except Exception as e:
             self._logger.info(e)
 

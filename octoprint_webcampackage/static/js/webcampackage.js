@@ -2,8 +2,13 @@ function WebcamViewModel(parameters) {
   var self = this;
 
   self.installed = ko.observable();
+  self.isHubS = ko.observable();
   self.installedText = ko.computed(function () {
-    return self.installed() ? 'Installed' : 'Not Installed'
+    if (self.isHubS()) {
+      return self.installed() ? 'Installed' : 'Not Installed'
+    } else {
+      return 'Unavailable - this device is not a CANVAS Hub S'
+    }
   });
   self.installStarted = ko.observable();
   self.installFinished = ko.observable();
@@ -44,6 +49,8 @@ function WebcamViewModel(parameters) {
         self.installFinished(true);
       } else if (message.command === 'installed') {
         self.installed(message.status)
+      } else if (message.command === 'isHubS') {
+        self.isHubS(message.status)
       }
     };
   }

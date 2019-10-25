@@ -1,5 +1,11 @@
 import os
 from subprocess import call
+try:
+    from ruamel.yaml import YAML
+except ImportError:
+    from ruamel.yaml.main import YAML
+from dotenv import load_dotenv
+yaml = YAML(typ="safe")
 
 
 class Webcam():
@@ -8,6 +14,20 @@ class Webcam():
         self._plugin_manager = plugin._plugin_manager
         self._identifier = plugin._identifier
         self.installed = False
+        self.isHubS = self.determineHubVersion()
+
+    def determineHubVersion(self):
+        hub_file_path = os.path.expanduser('~') + "/.mosaicdata/canvas-hub-data.yml"
+
+        if os.path.exists(hub_file_path):
+            hub_data = open(hub_file_path, "r")
+            hub_yaml = yaml.load(hub_data)
+            hub_data.close()
+
+            hub_rank = hub_yaml["versions"]["global"]
+            if hub_rank == "0.2.0":
+                return True
+        return False
 
     def checkWebcamFlag(self):
         webcam_flag_path = "/home/pi/.mosaicdata/webcam_flag"
@@ -18,7 +38,7 @@ class Webcam():
         self._plugin_manager.send_plugin_message(self._identifier, data)
 
     def installPackage(self):
-        if not self.installed:
+        if self.isHubS and not self.installed:
             self._logger.info('Installing Webcam Package')
             self.updateUI({"command": "installationStart"})
             call(["sudo sh /home/pi/OctoPrint/venv/lib/python2.7/site-packages/octoprint_webcampackage/static/webcam_install.sh"], shell=True)
