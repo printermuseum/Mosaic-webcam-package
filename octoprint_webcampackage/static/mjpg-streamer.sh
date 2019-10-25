@@ -5,7 +5,7 @@
 
 MJPG_STREAMER_BIN="/usr/local/bin/mjpg_streamer"  # "$(dirname $0)/mjpg_streamer"
 MJPG_STREAMER_WWW="/usr/local/share/mjpg-streamer/www"
-INPUT_OPTIONS_CONFIG_FILE="/home/pi/webcam/.webcam_config"
+INPUT_OPTIONS_CONFIG_FILE="/home/pi/webcam/webcam_config"
 MJPG_STREAMER_LOG_FILE="${0%.*}.log"  # "$(dirname $0)/mjpg-streamer.log"
 RUNNING_CHECK_INTERVAL="2" # how often to check to make sure the server is running (in seconds)
 HANGING_CHECK_INTERVAL="3" # how often to check to make sure the server is not hanging (in seconds)
