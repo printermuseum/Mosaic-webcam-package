@@ -5,22 +5,41 @@
 
 MJPG_STREAMER_BIN="/usr/local/bin/mjpg_streamer"  # "$(dirname $0)/mjpg_streamer"
 MJPG_STREAMER_WWW="/usr/local/share/mjpg-streamer/www"
+INPUT_OPTIONS_CONFIG_FILE="/home/pi/webcam/.webcam_config"
 MJPG_STREAMER_LOG_FILE="${0%.*}.log"  # "$(dirname $0)/mjpg-streamer.log"
 RUNNING_CHECK_INTERVAL="2" # how often to check to make sure the server is running (in seconds)
 HANGING_CHECK_INTERVAL="3" # how often to check to make sure the server is not hanging (in seconds)
 
-VIDEO_DEV="/dev/video0"
-FRAME_RATE="5"
-QUALITY="80"
-RESOLUTION="1280x720"  # 160x120 176x144 320x240 352x288 424x240 432x240 640x360 640x480 800x448 800x600 960x544 1280x720 1920x1080 (QVGA, VGA, SVGA, WXGA)   #  lsusb -s 001:006 -v | egrep "Width|Height" # https://www.textfixer.com/tools/alphabetical-order.php  # v4l2-ctl --list-formats-ext  # Show Supported Video Formates
 PORT="8081"
-YUV="yes"
+VIDEO_DEV="/dev/video0"
+
+# import webcam config variables from config file
+set -o allexport
+. $INPUT_OPTIONS_CONFIG_FILE
+set +o allexport
+
+# example config:
+# RESOLUTION="1280x720"  # 160x120 176x144 320x240 352x288 424x240 432x240 640x360 640x480 800x448 800x600 960x544 1280x720 1920x1080 (QVGA, VGA, SVGA, WXGA)   #  lsusb -s 001:006 -v | egrep "Width|Height" # https://www.textfixer.com/tools/alphabetical-order.php  # v4l2-ctl --list-formats-ext  # Show Supported Video Formates
+# FRAME_RATE="5"
+# QUALITY="80"
+# YUV="yes"
 
 ################INPUT_OPTIONS="-r ${RESOLUTION} -d ${VIDEO_DEV} -f ${FRAME_RATE} -q ${QUALITY} -pl 60hz"
-INPUT_OPTIONS="-r ${RESOLUTION} -d ${VIDEO_DEV} -q ${QUALITY} -pl 60hz --every_frame 2"  # Limit Framerate with  "--every_frame ", ( mjpg_streamer --input "input_uvc.so --help" )
+INPUT_OPTIONS="-d ${VIDEO_DEV}"  # Limit Framerate with  "--every_frame ", ( mjpg_streamer --input "input_uvc.so --help" )
 
+if [ ! -z "$RESOLUTION" ]; then
+	INPUT_OPTIONS+=" -r ${RESOLUTION}"
+fi
 
-if [ "${YUV}" == "true" ]; then
+if [ ! -z "$FRAME_RATE" ]; then
+	INPUT_OPTIONS+=" -f ${FRAME_RATE}"
+fi
+
+if [ ! -z "$QUALITY" ]; then
+	INPUT_OPTIONS+=" -q ${QUALITY}"
+fi
+
+if [ ! -z "${YUV}" ] && [ "${YUV}" == "true" ]; then
 	INPUT_OPTIONS+=" -y"
 fi
 
