@@ -18,5 +18,41 @@
 					<span class="small-loader-webcam" data-bind="visible: installStarted() && !installFinished()"></span>
 				</div>
 			</div>
+			<div class="row configuration-settings">
+				<h4>Configuration Settings</h4>
+				<ul class="settings-list">
+					<li class="setting-item">
+						<label>Resolution</label>
+						<div class="setting-input">
+							<select>
+								<option value='1'>1280 x 720</option>
+								<option value='2'>2</option>
+								<option value='3'>3</option>
+							</select>
+						<div>
+					</li>
+					<li class="setting-item">
+						<label>Frame rate</label>
+						<div class="input-append setting-input">
+							<input class="input-mini" type="number" min="1" max="120" value="15">
+							<span class="add-on">fps</span>
+						</div>
+					</li>
+					<li class="setting-item">
+						<label>Quality</label>
+						<div class="input-append setting-input">
+							<input class="input-mini" type="number" min="1" max="100" value="60">
+							<span class="add-on">%</span>
+						</div>
+					</li>
+					<li class="setting-item">
+						<label>Enable YUV</label>
+						<div class="setting-input">
+							<input type="checkbox">
+						<div>
+					</li>
+				</ul>
+				<button class="btn btn-primary" data-bind="click: console.log('yo')">Save Settings</button>
+			</div>
 	</div>
 </div>
