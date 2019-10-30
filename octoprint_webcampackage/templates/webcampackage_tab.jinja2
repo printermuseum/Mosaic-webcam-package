@@ -48,7 +48,7 @@
 						<div>
 					</li>
 				</ul>
-				<button class="btn btn-primary" data-bind="click: saveConfigSettings">Save Settings</button>
+				<button class="btn btn-primary" data-bind="text: saveConfigButtonText, click: saveConfigSettings, attr : {'disabled' : saveConfigDisabled()}">Save Settings</button>
 			</div>
 	</div>
 </div>

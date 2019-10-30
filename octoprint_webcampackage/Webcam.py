@@ -59,44 +59,44 @@ class Webcam():
             self._logger.info('Webcam already installed')
 
     def saveConfigSettings(self, data):
-        # TODO: only do this if Hub S
+        if self.isHubS and self.installed:
+            # save settings in octoprint
+            self._settings.set(["selectedResolution"], data["selectedResolution"], force=True)
+            self._settings.set(["frameRate"], data["frameRate"], force=True)
+            self._settings.set(["quality"], data["quality"], force=True)
+            self._settings.set(["yuv"], data["yuv"], force=True)
+            self._settings.save(force=True)
+            self._logger.info("Webcam config settings changed")
 
-        # save settings in octoprint
-        self._settings.set(["selectedResolution"], data["selectedResolution"], force=True)
-        self._settings.set(["frameRate"], data["frameRate"], force=True)
-        self._settings.set(["quality"], data["quality"], force=True)
-        self._settings.set(["yuv"], data["yuv"], force=True)
-        self._settings.save(force=True)
-        self._logger.info("Webcam config settings changed")
+            # convert values into value for config file
+            config_options = ""
 
-        # convert values into value for config file
-        config_options = ""
+            resolution_config_value = "RESOLUTION=%s\n" % data["selectedResolution"]
+            frame_rate_config_value = "FRAME_RATE=%s\n" % data["frameRate"]
+            quality_config_value = "QUALITY=%s\n" % data["quality"]
+            yuv = ""
+            if data["yuv"]:
+                yuv = "true"
+            else:
+                yuv = "false"
+            yuv_config_value = "YUV=%s\n" % yuv
 
-        resolution_config_value = "RESOLUTION=%s\n" % data["selectedResolution"]
-        frame_rate_config_value = "FRAME_RATE=%s\n" % data["frameRate"]
-        quality_config_value = "QUALITY=%s\n" % data["quality"]
-        yuv = ""
-        if data["yuv"]:
-            yuv = "true"
-        else:
-            yuv = "false"
-        yuv_config_value = "YUV=%s\n" % yuv
+            config_options = config_options.join([
+                resolution_config_value,
+                frame_rate_config_value,
+                quality_config_value,
+                yuv_config_value
+            ])
 
-        config_options = config_options.join([
-            resolution_config_value,
-            frame_rate_config_value,
-            quality_config_value,
-            yuv_config_value
-        ])
+            # write to config file
+            config_file_path = "/home/pi/webcam/webcam_config"
+            config_file = open(config_file_path, "w")
+            config_file.write(config_options)
+            config_file.close()
+            self._logger.info("Webcam config file updated")
 
-        # write to config file
-        config_file_path = "/home/pi/webcam/webcam_config"
-        config_file = open(config_file_path, "w")
-        config_file.write(config_options)
-        config_file.close()
-        self._logger.info("Webcam config file updated")
-
-        # Reset webcam script and run it again
-        call(["sudo /home/pi/webcam/mjpg-streamer.sh stop"], shell=True)
-        call(["sudo /home/pi/webcam/mjpg-streamer.sh start"], shell=True)
+            # Reset webcam script and run it again
+            call(["sudo /home/pi/webcam/mjpg-streamer.sh stop"], shell=True)
+            call(["sudo /home/pi/webcam/mjpg-streamer.sh start"], shell=True)
+            self.updateUI({"command": "settingsSaved"})
 
