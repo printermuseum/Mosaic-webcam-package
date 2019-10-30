@@ -1,3 +1,14 @@
+ko.observable.fn.beforeAndAfterSubscribe = function (callback, target) {
+  var _oldValue;
+  this.subscribe(function (oldValue) {
+    _oldValue = oldValue;
+  }, null, 'beforeChange');
+
+  this.subscribe(function (newValue) {
+    callback.call(target, _oldValue, newValue);
+  });
+};
+
 function WebcamViewModel(parameters) {
   var self = this;
 
@@ -32,6 +43,33 @@ function WebcamViewModel(parameters) {
     self.ajaxRequest(payload);
   };
 
+  self.saveConfigSettings = () => {
+    const payload = {
+      command: "saveConfigSettings",
+      selectedResolution: self.selectedResolution(),
+      frameRate: parseInt(self.frameRate()),
+      quality: parseInt(self.quality()),
+      yuv: self.yuv(),
+    };
+    self.ajaxRequest(payload);
+  };
+
+  self.frameRate.beforeAndAfterSubscribe(function (oldValue, newValue) {
+    if (newValue >= 1 && newValue <= 120) {
+      self.frameRate(newValue);
+    } else {
+      self.frameRate(oldValue);
+    }
+  });
+
+  self.quality.beforeAndAfterSubscribe(function (oldValue, newValue) {
+    if (newValue >= 1 && newValue <= 100) {
+      self.quality(newValue);
+    } else {
+      self.quality(oldValue);
+    }
+  });
+
   self.ajaxRequest = payload => {
     return $.ajax({
       url: API_BASEURL + "plugin/webcampackage",
@@ -57,13 +95,13 @@ function WebcamViewModel(parameters) {
         self.installed(message.status)
       } else if (message.command === "isHubS") {
         self.isHubS(message.status)
-      } else if (message.command = "selectedResolution") {
+      } else if (message.command === "selectedResolution") {
         self.selectedResolution(message.status)
-      } else if (message.command = "frameRate") {
+      } else if (message.command === "frameRate") {
         self.frameRate(message.status)
-      } else if (message.command = "quality") {
+      } else if (message.command === "quality") {
         self.quality(message.status)
-      } else if (message.command = "yuv") {
+      } else if (message.command === "yuv") {
         self.yuv(message.status)
       }
     };

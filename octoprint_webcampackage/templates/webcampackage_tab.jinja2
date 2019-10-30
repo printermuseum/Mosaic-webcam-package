@@ -24,7 +24,7 @@
 					<li class="setting-item">
 						<label>Resolution</label>
 						<div class="setting-input">
-							<select data-bind="value: selectedResolution, options: resolutions"></select>
+							<select data-bind="value: selectedResolution, options: resolutions, optionsText: 'label', optionsValue: 'value'"></select>
 						<div>
 					</li>
 					<li class="setting-item">
@@ -48,7 +48,7 @@
 						<div>
 					</li>
 				</ul>
-				<button class="btn btn-primary" data-bind="click: console.log('yo')">Save Settings</button>
+				<button class="btn btn-primary" data-bind="click: saveConfigSettings">Save Settings</button>
 			</div>
 	</div>
 </div>

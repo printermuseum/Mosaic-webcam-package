@@ -27,7 +27,7 @@ class WebcamPlugin(octoprint.plugin.StartupPlugin,
             selectedResolution="1280x720",
             frameRate=10,
             quality=60,
-            yuv=False,
+            yuv=False
         )
 
     # TEMPLATEPLUGIN
@@ -45,17 +45,19 @@ class WebcamPlugin(octoprint.plugin.StartupPlugin,
             less=["less/webcampackage.less"]
         )
 
-    def get_settings_defaults(self):
-        return dict(installed=False)
-
     # SIMPLEAPIPLUGIN POST, runs first before on_api_commands, responds to commands from palette,js, any strings inside array = mandatory
     def get_api_commands(self):
-        return dict(installPackage=[])
+        return dict(
+            installPackage=[],
+            saveConfigSettings=["selectedResolution", "frameRate", "quality", "yuv"]
+        )
 
     # SIMPLEAPIPLUGIN POST, to handle commands listed in get_api_commands
     def on_api_command(self, command, data):
         if command == "installPackage":
             self.webcam.installPackage()
+        elif command == "saveConfigSettings":
+            self.webcam.saveConfigSettings(data)
 
     def on_event(self, event, payload):
         try:
