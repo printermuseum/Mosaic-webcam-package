@@ -11,11 +11,11 @@ yaml = YAML(typ="safe")
 class Webcam():
     def __init__(self, plugin):
         self._logger = plugin._logger
+        self._settings = plugin._settings
         self._plugin_manager = plugin._plugin_manager
         self._identifier = plugin._identifier
         self.installed = False
         self.isHubS = self.determineHubVersion()
-        self._settings = plugin._settings
 
     def determineHubVersion(self):
         hub_file_path = os.path.expanduser('~') + "/.mosaicdata/canvas-hub-data.yml"
@@ -40,13 +40,12 @@ class Webcam():
 
     def updateUIAll(self):
         self._logger.info("Updating all UI variables")
-        self._logger.info(self._settings.get(["selectedResolution"]))
         self.updateUI({"command": "installed", "status": self.installed})
         self.updateUI({"command": "isHubS", "status": self.isHubS})
-        self.updateUI({"command": "selectedResolution", "data": self._settings.get(["selectedResolution"])})
-        self.updateUI({"command": "frameRate", "data": self._settings.get(["frameRate"])})
-        self.updateUI({"command": "quality", "data": self._settings.get(["quality"])})
-        self.updateUI({"command": "yuv", "data": self._settings.get(["yuv"])})
+        self.updateUI({"command": "selectedResolution", "status": self._settings.get(["selectedResolution"])})
+        self.updateUI({"command": "frameRate", "status": self._settings.get(["frameRate"])})
+        self.updateUI({"command": "quality", "status": self._settings.get(["quality"])})
+        self.updateUI({"command": "yuv", "status": self._settings.get(["yuv"])})
 
     def installPackage(self):
         if self.isHubS and not self.installed:

@@ -6,12 +6,12 @@ import octoprint.plugin
 from . import Webcam
 
 
-class WebcamPlugin(octoprint.plugin.TemplatePlugin,
+class WebcamPlugin(octoprint.plugin.StartupPlugin,
+                   octoprint.plugin.TemplatePlugin,
+                   octoprint.plugin.SettingsPlugin,
                    octoprint.plugin.AssetPlugin,
-                   octoprint.plugin.StartupPlugin,
                    octoprint.plugin.SimpleApiPlugin,
                    octoprint.plugin.EventHandlerPlugin,
-                   octoprint.plugin.SettingsPlugin
                    ):
 
     # STARTUPPLUGIN
@@ -23,11 +23,12 @@ class WebcamPlugin(octoprint.plugin.TemplatePlugin,
 
     # SETTINGSPLUGIN
     def get_settings_defaults(self):
-        return dict(selectedResolution="1280x720",
-                    frameRate=10,
-                    quality=60,
-                    yuv=False,
-                    )
+        return dict(
+            selectedResolution="1280x720",
+            frameRate=10,
+            quality=60,
+            yuv=False,
+        )
 
     # TEMPLATEPLUGIN
     def get_template_configs(self):
