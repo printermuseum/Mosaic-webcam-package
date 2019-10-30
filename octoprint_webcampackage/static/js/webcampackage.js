@@ -56,7 +56,7 @@ function WebcamViewModel(parameters) {
 
   self.frameRate.beforeAndAfterSubscribe(function (oldValue, newValue) {
     if (newValue >= 1 && newValue <= 120) {
-      self.frameRate(newValue);
+      self.frameRate(parseInt(newValue));
     } else {
       self.frameRate(oldValue);
     }
@@ -64,7 +64,7 @@ function WebcamViewModel(parameters) {
 
   self.quality.beforeAndAfterSubscribe(function (oldValue, newValue) {
     if (newValue >= 1 && newValue <= 100) {
-      self.quality(newValue);
+      self.quality(parseInt(newValue));
     } else {
       self.quality(oldValue);
     }
