@@ -21,6 +21,12 @@ function WebcamViewModel(parameters) {
     return '';
   })
 
+  self.selectedResolution = ko.observable();
+  self.resolutions = ko.observable(webcamConstants.resolutions)
+  self.frameRate = ko.observable();
+  self.quality = ko.observable();
+  self.yuv = ko.observable();
+
   self.installPackage = () => {
     const payload = { command: "installPackage" };
     self.ajaxRequest(payload);
@@ -47,10 +53,18 @@ function WebcamViewModel(parameters) {
         self.installStarted(true);
       } else if (message.command === "installationFinished") {
         self.installFinished(true);
-      } else if (message.command === 'installed') {
+      } else if (message.command === "installed") {
         self.installed(message.status)
-      } else if (message.command === 'isHubS') {
+      } else if (message.command === "isHubS") {
         self.isHubS(message.status)
+      } else if (message.command = "selectedResolution") {
+        self.selectedResolution(message.status)
+      } else if (message.command = "frameRate") {
+        self.frameRate(message.status)
+      } else if (message.command = "quality") {
+        self.quality(message.status)
+      } else if (message.command = "yuv") {
+        self.yuv(message.status)
       }
     };
   }
