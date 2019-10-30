@@ -47,8 +47,8 @@ function WebcamViewModel(parameters) {
     const payload = {
       command: "saveConfigSettings",
       selectedResolution: self.selectedResolution(),
-      frameRate: parseInt(self.frameRate()),
-      quality: parseInt(self.quality()),
+      frameRate: self.frameRate(),
+      quality: self.quality(),
       yuv: self.yuv(),
     };
     self.ajaxRequest(payload);
