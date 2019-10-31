@@ -68,7 +68,7 @@ class Webcam():
             self._settings.save(force=True)
             self._logger.info("Webcam config settings changed")
 
-            # convert values into value for config file
+            # convert values into proper strings for config file
             config_options = ""
 
             resolution_config_value = "RESOLUTION=%s\n" % data["selectedResolution"]
@@ -98,5 +98,7 @@ class Webcam():
             # Reset webcam script and run it again
             call(["sudo /home/pi/webcam/mjpg-streamer.sh stop"], shell=True)
             call(["sudo /home/pi/webcam/mjpg-streamer.sh start"], shell=True)
+
+            # update UI
             self.updateUI({"command": "settingsSaved"})
 
