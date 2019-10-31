@@ -27,20 +27,26 @@ set +o allexport
 ################INPUT_OPTIONS="-r ${RESOLUTION} -d ${VIDEO_DEV} -f ${FRAME_RATE} -q ${QUALITY} -pl 60hz"
 INPUT_OPTIONS="-d ${VIDEO_DEV}"  # Limit Framerate with  "--every_frame ", ( mjpg_streamer --input "input_uvc.so --help" )
 
-if [ ! -z "$RESOLUTION" ]; then
-	INPUT_OPTIONS+=" -r ${RESOLUTION}"
-fi
+if [ ! -z "$MANUAL_OPTIONS" ]; then
+    INPUT_OPTIONS+=" ${MANUAL_OPTIONS}"
 
-if [ ! -z "$FRAME_RATE" ]; then
-	INPUT_OPTIONS+=" -f ${FRAME_RATE}"
-fi
+else
+    if [ ! -z "$RESOLUTION" ]; then
+        INPUT_OPTIONS+=" -r ${RESOLUTION}"
+    fi
 
-if [ ! -z "$QUALITY" ]; then
-	INPUT_OPTIONS+=" -q ${QUALITY}"
-fi
+    if [ ! -z "$FRAME_RATE" ]; then
+        INPUT_OPTIONS+=" -f ${FRAME_RATE}"
+    fi
 
-if [ ! -z "${YUV}" ] && [ "${YUV}" == "true" ]; then
-	INPUT_OPTIONS+=" -y"
+    if [ ! -z "$QUALITY" ]; then
+        INPUT_OPTIONS+=" -q ${QUALITY}"
+    fi
+
+    if [ ! -z "${YUV}" ] && [ "${YUV}" == "true" ]; then
+        INPUT_OPTIONS+=" -y"
+    fi
+
 fi
 
 OUTPUT_OPTIONS="-p ${PORT} -w ${MJPG_STREAMER_WWW}"
