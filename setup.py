@@ -18,7 +18,7 @@ plugin_version = "1.0.2"
 
 # The plugin's description. Can be overwritten within OctoPrint's internal data via __plugin_description__ in the plugin
 # module
-plugin_description = "OctoPrint plugin package to enable and manage webcam functionality on a CANVAS Hub S"
+plugin_description = "OctoPrint plugin to enable and manage webcam functionality on a CANVAS Hub S"
 
 # The plugin's author. Can be overwritten within OctoPrint's internal data via __plugin_author__ in the plugin module
 plugin_author = "Mosaic Manufacturing Ltd."
