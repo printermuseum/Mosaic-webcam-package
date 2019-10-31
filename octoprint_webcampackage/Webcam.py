@@ -46,6 +46,7 @@ class Webcam():
         self.updateUI({"command": "frameRate", "status": self._settings.get(["frameRate"])})
         self.updateUI({"command": "quality", "status": self._settings.get(["quality"])})
         self.updateUI({"command": "yuv", "status": self._settings.get(["yuv"])})
+        self.updateUI({"command": "manualConfig", "status": self._settings.get(["manualConfig"])})
 
     def installPackage(self):
         if self.isHubS and not self.installed:
@@ -65,28 +66,32 @@ class Webcam():
             self._settings.set(["frameRate"], data["frameRate"], force=True)
             self._settings.set(["quality"], data["quality"], force=True)
             self._settings.set(["yuv"], data["yuv"], force=True)
+            self._settings.set(["manualConfig"], data["manualConfig"], force=True)
             self._settings.save(force=True)
             self._logger.info("Webcam config settings changed")
 
             # convert values into proper strings for config file
             config_options = ""
 
-            resolution_config_value = "RESOLUTION=%s\n" % data["selectedResolution"]
-            frame_rate_config_value = "FRAME_RATE=%s\n" % data["frameRate"]
-            quality_config_value = "QUALITY=%s\n" % data["quality"]
-            yuv = ""
-            if data["yuv"]:
-                yuv = "true"
+            if data["manualConfig"]:
+                config_options = "MANUAL=\"%s\"\n" % data["manualConfig"]
             else:
-                yuv = "false"
-            yuv_config_value = "YUV=%s\n" % yuv
+                resolution_config_value = "RESOLUTION=\"%s\"\n" % data["selectedResolution"]
+                frame_rate_config_value = "FRAME_RATE=\"%s\"\n" % data["frameRate"]
+                quality_config_value = "QUALITY=\"%s\"\n" % data["quality"]
+                yuv = ""
+                if data["yuv"]:
+                    yuv = "true"
+                else:
+                    yuv = "false"
+                yuv_config_value = "YUV=\"%s\"\n" % yuv
 
-            config_options = config_options.join([
-                resolution_config_value,
-                frame_rate_config_value,
-                quality_config_value,
-                yuv_config_value
-            ])
+                config_options = config_options.join([
+                    resolution_config_value,
+                    frame_rate_config_value,
+                    quality_config_value,
+                    yuv_config_value
+                ])
 
             # write to config file
             config_file_path = "/home/pi/webcam/webcam_config"

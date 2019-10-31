@@ -27,7 +27,8 @@ class WebcamPlugin(octoprint.plugin.StartupPlugin,
             selectedResolution="1280x720",
             frameRate=10,
             quality=60,
-            yuv=False
+            yuv=False,
+            manualConfig=""
         )
 
     # TEMPLATEPLUGIN
@@ -49,7 +50,7 @@ class WebcamPlugin(octoprint.plugin.StartupPlugin,
     def get_api_commands(self):
         return dict(
             installPackage=[],
-            saveConfigSettings=["selectedResolution", "frameRate", "quality", "yuv"]
+            saveConfigSettings=["selectedResolution", "frameRate", "quality", "yuv", "manualConfig"]
         )
 
     # SIMPLEAPIPLUGIN POST, to handle commands listed in get_api_commands

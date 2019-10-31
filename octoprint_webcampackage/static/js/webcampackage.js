@@ -65,6 +65,7 @@ function WebcamViewModel(parameters) {
       frameRate: self.frameRate(),
       quality: self.quality(),
       yuv: self.yuv(),
+      manualConfig: self.manualConfig()
     };
     self.ajaxRequest(payload);
   };
@@ -114,19 +115,21 @@ function WebcamViewModel(parameters) {
       } else if (message.command === "installationFinished") {
         self.installFinished(true);
       } else if (message.command === "installed") {
-        self.installed(message.status)
+        self.installed(message.status);
       } else if (message.command === "isHubS") {
-        self.isHubS(message.status)
+        self.isHubS(message.status);
       } else if (message.command === "selectedResolution") {
         self.selectedResolution(message.status)
       } else if (message.command === "frameRate") {
-        self.frameRate(message.status)
+        self.frameRate(message.status);
       } else if (message.command === "quality") {
-        self.quality(message.status)
+        self.quality(message.status);
       } else if (message.command === "yuv") {
-        self.yuv(message.status)
+        self.yuv(message.status);
+      } else if (message.command === "manualConfig") {
+        self.manualConfig(message.status);
       } else if (message.command === "settingsSaved") {
-        self.saveConfigButtonText('Saved')
+        self.saveConfigButtonText('Saved');
         self.saveConfigDisabled(true);
         const base_url = window.location.origin;
         window.location.href = `${base_url}/#control`;
