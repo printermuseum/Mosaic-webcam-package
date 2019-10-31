@@ -6,12 +6,12 @@ import octoprint.plugin
 from . import Webcam
 
 
-class WebcamPlugin(octoprint.plugin.TemplatePlugin,
+class WebcamPlugin(octoprint.plugin.StartupPlugin,
+                   octoprint.plugin.TemplatePlugin,
+                   octoprint.plugin.SettingsPlugin,
                    octoprint.plugin.AssetPlugin,
-                   octoprint.plugin.StartupPlugin,
                    octoprint.plugin.SimpleApiPlugin,
                    octoprint.plugin.EventHandlerPlugin,
-                   octoprint.plugin.SettingsPlugin
                    ):
 
     # STARTUPPLUGIN
@@ -19,7 +19,17 @@ class WebcamPlugin(octoprint.plugin.TemplatePlugin,
         self._logger.info("%s Plugin STARTED" % self._plugin_info)
         self.webcam = Webcam.Webcam(self)
         self.webcam.installed = self.webcam.checkWebcamFlag()
-        self.webcam.updateUI({"command": "installed", "status": self.webcam.installed})
+        self.webcam.updateUIAll()
+
+    # SETTINGSPLUGIN
+    def get_settings_defaults(self):
+        return dict(
+            selectedResolution="1280x720",
+            frameRate=10,
+            quality=60,
+            yuv=False,
+            manualConfig=""
+        )
 
     # TEMPLATEPLUGIN
     def get_template_configs(self):
@@ -32,27 +42,29 @@ class WebcamPlugin(octoprint.plugin.TemplatePlugin,
     def get_assets(self):
         return dict(
             css=["css/webcampackage.css"],
-            js=["js/webcampackage.js"],
+            js=["js/webcampackage.js", "js/utils/constants.js"],
             less=["less/webcampackage.less"]
         )
 
-    def get_settings_defaults(self):
-        return dict(installed=False)
-
     # SIMPLEAPIPLUGIN POST, runs first before on_api_commands, responds to commands from palette,js, any strings inside array = mandatory
     def get_api_commands(self):
-        return dict(installPackage=[])
+        return dict(
+            installPackage=[],
+            saveConfigSettings=["selectedResolution", "frameRate", "quality", "yuv", "manualConfig"]
+        )
 
     # SIMPLEAPIPLUGIN POST, to handle commands listed in get_api_commands
     def on_api_command(self, command, data):
         if command == "installPackage":
             self.webcam.installPackage()
+        elif command == "saveConfigSettings":
+            self.webcam.saveConfigSettings(data)
 
     def on_event(self, event, payload):
         try:
             if "ClientOpened" in event:
                 self.webcam.installed = self.webcam.checkWebcamFlag()
-                self.webcam.updateUI({"command": "installed", "status": self.webcam.installed})
+                self.webcam.updateUIAll()
         except Exception as e:
             self._logger.info(e)
 

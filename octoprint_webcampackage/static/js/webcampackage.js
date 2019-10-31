@@ -1,9 +1,25 @@
+ko.observable.fn.beforeAndAfterSubscribe = function (callback, target) {
+  var _oldValue;
+  this.subscribe(function (oldValue) {
+    _oldValue = oldValue;
+  }, null, 'beforeChange');
+
+  this.subscribe(function (newValue) {
+    callback.call(target, _oldValue, newValue);
+  });
+};
+
 function WebcamViewModel(parameters) {
   var self = this;
 
   self.installed = ko.observable();
+  self.isHubS = ko.observable();
   self.installedText = ko.computed(function () {
-    return self.installed() ? 'Installed' : 'Not Installed'
+    if (self.isHubS()) {
+      return self.installed() ? 'Installed' : 'Not Installed'
+    } else {
+      return 'Unavailable - this device is not a CANVAS Hub S'
+    }
   });
   self.installStarted = ko.observable();
   self.installFinished = ko.observable();
@@ -16,10 +32,65 @@ function WebcamViewModel(parameters) {
     return '';
   })
 
+  self.selectedResolution = ko.observable();
+  self.resolutions = ko.observable(webcamConstants.resolutions)
+  self.frameRate = ko.observable();
+  self.quality = ko.observable();
+  self.yuv = ko.observable();
+  self.saveConfigButtonText = ko.observable("Save Settings");
+  self.saveConfigDisabled = ko.observable(false);
+  self.manualConfig = ko.observable();
+  self.configString = ko.computed(function () {
+    if (self.manualConfig()) {
+      return self.manualConfig().trim();
+    } else {
+      const resolution = self.selectedResolution() ? `-r ${self.selectedResolution()}` : '';
+      const frameRate = self.frameRate() ? `-f ${self.frameRate()}` : '';
+      const quality = self.quality() ? `-q ${self.quality()}` : '';
+      const yuv = self.yuv() ? `-y` : '';
+      const configString = `${resolution} ${frameRate} ${quality} ${yuv}`
+      return configString.trim();
+    }
+  });
+
   self.installPackage = () => {
     const payload = { command: "installPackage" };
     self.ajaxRequest(payload);
   };
+
+  self.saveConfigSettings = () => {
+    const payload = {
+      command: "saveConfigSettings",
+      selectedResolution: self.selectedResolution(),
+      frameRate: self.frameRate(),
+      quality: self.quality(),
+      yuv: self.yuv(),
+      manualConfig: self.manualConfig()
+    };
+    self.ajaxRequest(payload);
+  };
+
+  self.frameRate.beforeAndAfterSubscribe(function (oldValue, newValue) {
+    if (newValue >= 1 && newValue <= 120) {
+      self.frameRate(parseInt(newValue));
+    } else {
+      self.frameRate(oldValue);
+    }
+  });
+
+  self.quality.beforeAndAfterSubscribe(function (oldValue, newValue) {
+    if (newValue >= 1 && newValue <= 100) {
+      self.quality(parseInt(newValue));
+    } else {
+      self.quality(oldValue);
+    }
+  });
+
+  self.listenForManualInputChange = () => {
+    $('.manual-config-input').on('input', (event) => {
+      self.manualConfig(event.target.value.trim());
+    });
+  }
 
   self.ajaxRequest = payload => {
     return $.ajax({
@@ -34,6 +105,7 @@ function WebcamViewModel(parameters) {
   self.onBeforeBinding = () => {
     self.installStarted(false);
     self.installFinished(false);
+    self.listenForManualInputChange();
   };
 
   self.onDataUpdaterPluginMessage = (pluginIdent, message) => {
@@ -42,8 +114,29 @@ function WebcamViewModel(parameters) {
         self.installStarted(true);
       } else if (message.command === "installationFinished") {
         self.installFinished(true);
-      } else if (message.command === 'installed') {
-        self.installed(message.status)
+      } else if (message.command === "installed") {
+        self.installed(message.status);
+      } else if (message.command === "isHubS") {
+        self.isHubS(message.status);
+      } else if (message.command === "selectedResolution") {
+        self.selectedResolution(message.status)
+      } else if (message.command === "frameRate") {
+        self.frameRate(message.status);
+      } else if (message.command === "quality") {
+        self.quality(message.status);
+      } else if (message.command === "yuv") {
+        self.yuv(message.status);
+      } else if (message.command === "manualConfig") {
+        self.manualConfig(message.status);
+      } else if (message.command === "settingsSaved") {
+        self.saveConfigButtonText('Saved');
+        self.saveConfigDisabled(true);
+        const base_url = window.location.origin;
+        window.location.href = `${base_url}/#control`;
+        setTimeout(function () {
+          self.saveConfigButtonText('Save Settings')
+          self.saveConfigDisabled(false);
+        }, 3000);
       }
     };
   }

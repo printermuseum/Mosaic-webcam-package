@@ -1,6 +1,6 @@
 # WEBCAM PACKAGE PLUGIN
 
-This OctoPrint plugin enables webcam functionality on a Raspberry Pi
+This OctoPrint plugin enables webcam functionality on a CANVAS Hub S
 
 ## Installing
 
