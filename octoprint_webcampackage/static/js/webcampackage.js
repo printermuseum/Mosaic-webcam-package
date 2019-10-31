@@ -39,6 +39,14 @@ function WebcamViewModel(parameters) {
   self.yuv = ko.observable();
   self.saveConfigButtonText = ko.observable("Save Settings");
   self.saveConfigDisabled = ko.observable(false);
+  self.configString = ko.computed(function () {
+    const resolution = `-r ${self.selectedResolution()}`;
+    const frameRate = `-f ${self.frameRate()}`;
+    const quality = `-f ${self.quality()}`;
+    const yuv = self.yuv() ? `-y` : '';
+    const configString = `${resolution} ${frameRate} ${quality} ${yuv}`
+    return configString.trim();
+  });
 
   self.installPackage = () => {
     const payload = { command: "installPackage" };
@@ -108,6 +116,8 @@ function WebcamViewModel(parameters) {
       } else if (message.command === "settingsSaved") {
         self.saveConfigButtonText('Saved')
         self.saveConfigDisabled(true);
+        const base_url = window.location.origin;
+        window.location.href = `${base_url}/#control`;
         setTimeout(function () {
           self.saveConfigButtonText('Save Settings')
           self.saveConfigDisabled(false);
