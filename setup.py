@@ -14,11 +14,11 @@ plugin_package = "octoprint_%s" % plugin_identifier
 plugin_name = "Webcam Package"
 
 # The plugin's version. Can be overwritten within OctoPrint's internal data via __plugin_version__ in the plugin module
-plugin_version = "1.0.0"
+plugin_version = "1.0.2"
 
 # The plugin's description. Can be overwritten within OctoPrint's internal data via __plugin_description__ in the plugin
 # module
-plugin_description = "OctoPrint plugin package to enable webcam functionality on a Raspberry Pi"
+plugin_description = "OctoPrint plugin package to enable and manage webcam functionality on a CANVAS Hub S"
 
 # The plugin's author. Can be overwritten within OctoPrint's internal data via __plugin_author__ in the plugin module
 plugin_author = "Mosaic Manufacturing Ltd."
@@ -33,7 +33,7 @@ plugin_url = "https://gitlab.com/mosaic-mfg/webcam-package"
 plugin_license = "AGPLv3"
 
 # Any additional requirements besides OctoPrint should be listed here
-plugin_requires = []
+plugin_requires = ["ruamel.yaml<0.16.0"]
 
 # Additional package data to install for this plugin. The subfolders "templates", "static" and "translations" will
 # already be installed automatically if they exist.
