@@ -74,7 +74,7 @@ class Webcam():
             config_options = ""
 
             if data["manualConfig"]:
-                config_options = "MANUAL=\"%s\"\n" % data["manualConfig"]
+                config_options = "MANUAL_OPTIONS=\"%s\"\n" % data["manualConfig"]
             else:
                 resolution_config_value = "RESOLUTION=\"%s\"\n" % data["selectedResolution"]
                 frame_rate_config_value = "FRAME_RATE=\"%s\"\n" % data["frameRate"]
