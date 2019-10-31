@@ -24,30 +24,34 @@
 					<li class="setting-item">
 						<label>Resolution</label>
 						<div class="setting-input">
-							<select data-bind="value: selectedResolution, options: resolutions, optionsText: 'label', optionsValue: 'value'"></select>
+							<select data-bind="value: selectedResolution, options: resolutions, optionsText: 'label', optionsValue: 'value', disable: manualConfig"></select>
 						<div>
 					</li>
 					<li class="setting-item">
 						<label>Frame rate</label>
 						<div class="input-append setting-input">
-							<input class="input-mini" type="number" min="1" max="120" value="15" data-bind="value: frameRate">
+							<input class="input-mini" type="number" min="1" max="120" value="15" data-bind="value: frameRate, disable: manualConfig">
 							<span class="add-on">fps</span>
 						</div>
 					</li>
 					<li class="setting-item">
 						<label>Quality</label>
 						<div class="input-append setting-input">
-							<input class="input-mini" type="number" min="1" max="100" value="60" data-bind="value: quality">
+							<input class="input-mini" type="number" min="1" max="100" value="60" data-bind="value: quality, disable: manualConfig">
 							<span class="add-on">%</span>
 						</div>
 					</li>
 					<li class="setting-item">
 						<label>Enable YUV</label>
 						<div class="setting-input">
-							<input type="checkbox" data-bind="checked: yuv">
+							<input type="checkbox" data-bind="checked: yuv, disable: manualConfig">
 						<div>
 					</li>
 				</ul>
+				<div class="manual-config">
+					<h5>Manual Configuration</h5>
+					<input class="manual-config-input" type="text" data-bind="value: manualConfig"></input>
+				</div>
 				<div class="final-parameters">
 					<span>Final parameters:</span>
 					<span class="input-options-string" data-bind="text: configString"></span>

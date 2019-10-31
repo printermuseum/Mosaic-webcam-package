@@ -39,13 +39,18 @@ function WebcamViewModel(parameters) {
   self.yuv = ko.observable();
   self.saveConfigButtonText = ko.observable("Save Settings");
   self.saveConfigDisabled = ko.observable(false);
+  self.manualConfig = ko.observable();
   self.configString = ko.computed(function () {
-    const resolution = `-r ${self.selectedResolution()}`;
-    const frameRate = `-f ${self.frameRate()}`;
-    const quality = `-f ${self.quality()}`;
-    const yuv = self.yuv() ? `-y` : '';
-    const configString = `${resolution} ${frameRate} ${quality} ${yuv}`
-    return configString.trim();
+    if (self.manualConfig()) {
+      return self.manualConfig().trim();
+    } else {
+      const resolution = self.selectedResolution() ? `-r ${self.selectedResolution()}` : '';
+      const frameRate = self.frameRate() ? `-f ${self.frameRate()}` : '';
+      const quality = self.quality() ? `-q ${self.quality()}` : '';
+      const yuv = self.yuv() ? `-y` : '';
+      const configString = `${resolution} ${frameRate} ${quality} ${yuv}`
+      return configString.trim();
+    }
   });
 
   self.installPackage = () => {
@@ -80,6 +85,12 @@ function WebcamViewModel(parameters) {
     }
   });
 
+  self.listenForManualInputChange = () => {
+    $('.manual-config-input').on('input', (event) => {
+      self.manualConfig(event.target.value.trim());
+    });
+  }
+
   self.ajaxRequest = payload => {
     return $.ajax({
       url: API_BASEURL + "plugin/webcampackage",
@@ -93,6 +104,7 @@ function WebcamViewModel(parameters) {
   self.onBeforeBinding = () => {
     self.installStarted(false);
     self.installFinished(false);
+    self.listenForManualInputChange();
   };
 
   self.onDataUpdaterPluginMessage = (pluginIdent, message) => {
