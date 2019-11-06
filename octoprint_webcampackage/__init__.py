@@ -34,7 +34,7 @@ class WebcamPlugin(octoprint.plugin.StartupPlugin,
     # TEMPLATEPLUGIN
     def get_template_configs(self):
         return [
-            dict(type="navbar", custom_bindings=False),
+            dict(type="navbar", custom_bindings=False)
         ]
 
     # ASSETPLUGIN
