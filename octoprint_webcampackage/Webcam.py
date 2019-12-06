@@ -4,7 +4,6 @@ try:
     from ruamel.yaml import YAML
 except ImportError:
     from ruamel.yaml.main import YAML
-from dotenv import load_dotenv
 yaml = YAML(typ="safe")
 
 
@@ -15,7 +14,7 @@ class Webcam():
         self._plugin_manager = plugin._plugin_manager
         self._identifier = plugin._identifier
         self.installed = False
-        self.isHubS = self.determineHubVersion()
+        self.isHubS = False
 
     def determineHubVersion(self):
         hub_file_path = os.path.expanduser('~') + "/.mosaicdata/canvas-hub-data.yml"
@@ -106,4 +105,3 @@ class Webcam():
 
             # update UI
             self.updateUI({"command": "settingsSaved"})
-
