@@ -19,6 +19,7 @@ class WebcamPlugin(octoprint.plugin.StartupPlugin,
         self._logger.info("%s Plugin STARTED" % self._plugin_info)
         self.webcam = Webcam.Webcam(self)
         self.webcam.installed = self.webcam.checkWebcamFlag()
+        self.webcam.isHubS = self.webcam.determineHubVersion()
         self.webcam.updateUIAll()
 
     # SETTINGSPLUGIN
