@@ -69,7 +69,7 @@ class WebcamPlugin(octoprint.plugin.StartupPlugin,
             self._logger.info(e)
 
     def get_latest(self, target, check, full_data=False, online=True):
-        resp = requests.get("http://emerald.mosaicmanufacturing.com/canvas-hub-webcam-package/latest")
+        resp = requests.get("http://emerald.mosaicmanufacturing.com/canvas-hub-webcam-test/latest")
         version_data = resp.json()
         version = version_data["versions"][0]["version"]
         current_version = check.get("current")
