@@ -1,9 +1,10 @@
 # coding=utf-8
 from __future__ import absolute_import
 from distutils.version import LooseVersion
-
+import requests
 import octoprint.plugin
 from . import Webcam
+from . import constants
 
 
 class WebcamPlugin(octoprint.plugin.StartupPlugin,
@@ -69,9 +70,9 @@ class WebcamPlugin(octoprint.plugin.StartupPlugin,
             self._logger.info(e)
 
     def get_latest(self, target, check, full_data=False, online=True):
-        resp = requests.get("http://emerald.mosaicmanufacturing.com/canvas-hub-webcam-test/latest")
+        resp = requests.get(constants.LATEST_VERSION_URL)
         version_data = resp.json()
-        version = version_data["versions"][0]["version"]
+        version = version_data[0]["name"]
         current_version = check.get("current")
         information = dict(
             local=dict(
@@ -104,7 +105,7 @@ class WebcamPlugin(octoprint.plugin.StartupPlugin,
                 command="/home/pi/test-version.sh",
 
                 # update method: pip
-                pip="https://gitlab.com/mosaic-mfg/webcam-package/-/archive/master/webcam-package-master.zip",
+                pip=constants.PLUGIN_UPDATE_URL,
             )
         )
 
