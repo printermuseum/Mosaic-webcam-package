@@ -1,6 +1,7 @@
 import os
 from subprocess import call
-from io import open ## for Python 2 & 3
+from io import open  # for Python 2 & 3
+from . import constants
 try:
     from ruamel.yaml import YAML
 except ImportError:
@@ -31,8 +32,7 @@ class Webcam():
         return False
 
     def checkWebcamFlag(self):
-        webcam_flag_path = "/home/pi/.mosaicdata/webcam_flag"
-        return os.path.isfile(webcam_flag_path)
+        return os.path.isfile(constants.WEBCAM_FLAG_PATH)
 
     def updateUI(self, data):
         self._logger.info("Updating UI: %s" % data["command"])
@@ -52,7 +52,7 @@ class Webcam():
         if self.isHubS and not self.installed:
             self._logger.info('Installing Webcam Package')
             self.updateUI({"command": "installationStart"})
-            call(["sudo sh /home/pi/OctoPrint/venv/lib/python2.7/site-packages/octoprint_webcampackage/static/webcam_install.sh"], shell=True)
+            call(["sudo sh %s" % constants.INSTALL_SCRIPT_PATH], shell=True)
             self.updateUI({"command": "installationFinished"})
             self.installed = self.checkWebcamFlag()
             self.updateUI({"command": "installed", "status": self.installed})
@@ -94,15 +94,14 @@ class Webcam():
                 ])
 
             # write to config file
-            config_file_path = "/home/pi/webcam/webcam_config"
-            config_file = open(config_file_path, "w")
+            config_file = open(constants.WEBCAM_CONFIG_FILE_PATH, "w")
             config_file.write(config_options)
             config_file.close()
             self._logger.info("Webcam config file updated")
 
             # Reset webcam script and run it again
-            call(["sudo /home/pi/webcam/mjpg-streamer.sh stop"], shell=True)
-            call(["sudo /home/pi/webcam/mjpg-streamer.sh start"], shell=True)
+            call(["sudo %s stop" % constants.WEBCAM_SCRIPT_PATH], shell=True)
+            call(["sudo %s start" % constants.WEBCAM_SCRIPT_PATH], shell=True)
 
             # update UI
             self.updateUI({"command": "settingsSaved"})
